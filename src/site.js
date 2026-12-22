@@ -14,4 +14,8 @@
     uygula();
   });
   uygula();
+
+  // Bir video başlayınca diğerleri dursun.
+  const videolar = document.querySelectorAll('video');
+  for (const v of videolar) v.addEventListener('play', () => { for (const d of videolar) if (d !== v) d.pause(); });
 }

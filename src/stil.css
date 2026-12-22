@@ -154,6 +154,13 @@ em{font-style:normal}
 .seriler img{aspect-ratio:3/4}
 .seriler em{font-size:15px;color:#ffd98a}.seriler strong{display:block;font:700 20px/1.2 Gabarito,sans-serif;margin:3px 0 6px}.seriler span{font-size:16px;line-height:1.45;display:block}
 
+/* 3B anlatımlar */
+.sahne{background:#12283a;color:#f1f7fa;--vurgu:#ffd260}
+.oynat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px clamp(20px,4vw,56px)}
+.oynat video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border-radius:14px;margin-bottom:16px}
+.oynat em{color:#8fd8ea;font-weight:600}.oynat h3{margin:4px 0 8px}.oynat p{margin:0}
+@media(max-width:640px){.oynat{grid-template-columns:minmax(0,1fr)}.oynat li{max-width:360px;width:100%;margin:auto}}
+
 /* Atölye */
 .tezgah{background:var(--tezgah)}
 .genis{margin-top:8px}

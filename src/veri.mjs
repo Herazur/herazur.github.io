@@ -79,6 +79,12 @@ export const baskilar = [
   { g: 'b-16', ad: 'Anahtar askısı' }
 ];
 
+export const anlatimlar = [
+  { id: 'turbo', seri: 'Otomotiv', ad: 'Turbo nasıl çalışıyor?', metin: 'Motor Röntgen serisinden. Arabanın içindeki mekanizmaları 30 kısa videoda açıyorum.' },
+  { id: 'cenevre', seri: '3B baskı', ad: 'Bu çark neden duruyor?', metin: 'Cenevre çarkı: sürekli dönen bir kolu adım adım harekete çeviriyor. 30 parçalık serinin 29’uncusu.' },
+  { id: 'sifon', seri: 'Evin görünmeyen içi', ad: 'Banyo neden lağım gibi kokar?', metin: 'Duvarın ve zeminin içini kesip tesisatı gösteren yeni serinin ilk videosu.' }
+];
+
 export const apify = [
   ['Reklam ve rakip', [['Facebook reklam takibi', 'facebook-ads-library-competitor-tracker'], ['Facebook reklam görselleri', 'facebook-ads-library-scraper-creatives'], ['Google marka reklamları', 'google-ads-brand-bidding-monitor'], ['TikTok rakip takibi', 'tiktok-competitor-viral-video-tracker'], ['YouTube yorum analizi', 'youtube-comments-analyzer']]],
   ['Fiyat ve e-ticaret', [['Google Shopping fiyatları', 'google-shopping-price-seller-monitor'], ['SKU fiyat ve stok', 'sku-price-stock-watch'], ['Rakip fiyat raporu', 'competitor-price-intelligence-service'], ['Amazon ürün araştırması', 'amazon-product-research-opportunity-finder'], ['Etsy niş bulucu', 'etsy-product-research-niche-finder'], ['Turo fiyatları', 'turo-price-availability-monitor']]],

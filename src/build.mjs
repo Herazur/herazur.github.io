@@ -47,7 +47,7 @@ const html = `<!doctype html>
 <body>
 <a class="atla" href="#ben">İçeriğe geç</a>
 <header class="ust"><a class="marka" href="#giris">Furkan Gökay Toluç</a>
-<nav aria-label="Bölümler"><a href="#ben">Ben</a><a href="#uygulamalar">Uygulamalar</a><a href="#web">Web</a><a href="#sinema">YouTube</a><a href="#oyunlar">Oyunlar</a><a href="#kitapci">Webtoon</a><a href="#atolye">Atölye</a><a href="#iletisim">İletişim</a></nav></header>
+<nav aria-label="Bölümler"><a href="#ben">Ben</a><a href="#uygulamalar">Uygulamalar</a><a href="#web">Web</a><a href="#sinema">YouTube</a><a href="#oyunlar">Oyunlar</a><a href="#kitapci">Webtoon</a><a href="#anlatimlar">3B</a><a href="#atolye">Atölye</a><a href="#iletisim">İletişim</a></nav></header>
 
 <main>
 <section class="giris" id="giris">
@@ -129,6 +129,11 @@ const html = `<!doctype html>
 <section class="bant raf" id="kitapci"><div class="ic">
   <div class="baslik"><h2>On webtoon serisi</h2><p>Hepsi Türkçe, hepsi <a href="https://vertales.com" ${d}>Vertales</a>’te bölüm bölüm yayımlanıyor.</p></div>
   <ul class="seriler">${v.webtoonlar.map(w => `<li><a href="${w.url}" ${d}>${img('w-' + w.s, '', 480, 640)}<em>${w.tur}</em><strong>${k(w.ad)}</strong><span>${k(w.metin)}</span></a></li>`).join('')}</ul>
+</div></section>
+
+<section class="bant sahne" id="anlatimlar"><div class="ic">
+  <div class="baslik"><h2>3B anlatım videoları</h2><p>Üç seriden birer örnek. Türkçe ve sesli.</p></div>
+  <ul class="oynat">${v.anlatimlar.map(a => `<li><video controls playsinline preload="none" width="720" height="1280" poster="img/k-${a.id}.webp" aria-label="${k(a.ad)}"><source src="video/${a.id}.mp4" type="video/mp4"></video><em>${a.seri}</em><h3>${k(a.ad)}</h3><p>${k(a.metin)}</p></li>`).join('')}</ul>
 </div></section>
 
 <section class="bant tezgah" id="atolye"><div class="ic">
