@@ -127,3 +127,33 @@ export const baglantilar = [
   ['Gumroad', 'https://azura41.gumroad.com'],
   ['Herazur LLC', 'https://herazur.us']
 ];
+
+// Vakaların kaynakları: recoproof docs/adaptive-repetition.md, qualiroster docs/workers-paid-verification-2026-09-09.md
+// ve docs/frontend-performance-2026-09-09.md, gectim docs/ASAMALAR.md ve docs/APP_STORE_GONDERIM.md
+export const vakalar = [
+  { id: 'vaka-recoproof', urun: 'RecoProof', url: 'https://recoproof.com', adres: 'recoproof.com',
+    baslik: 'Yapay zekâ maliyetini faturayı görünce değil, tasarımda düşürdüm',
+    sorun: 'Bir markanın yapay zekâ yanıtlarındaki yerini ölçmek için 30 soruyu üç modele üçer kez sormak gerekiyordu. Bu, denetim başına 270 çağrı demekti.',
+    yaptim: 'Her soruyu önce bir kez soran bir tur kurdum. İkinci tur yalnızca modellerin çeliştiği, güvenin düşük kaldığı ve satın alma kararını etkileyen soruları tekrarlıyor. İşler küçük parçalarla ilerliyor, yarıda kalan denetim kaldığı yerden sürüyor.',
+    sonuc: 'Denetim başına 105-120 çağrı ve 5 dolarlık maliyet hedefi. Sekiz haftada 202 commit, 127 test dosyası.',
+    araclar: 'Next.js, TypeScript, Cloudflare Workers, D1, Drizzle, Stripe, Vercel AI Gateway' },
+  { id: 'vaka-qualiroster', urun: 'QualiRoster', url: 'https://qualiroster.com', adres: 'qualiroster.com',
+    baslik: '503 hatasının nedenini tahmin etmedim, kanıtladım',
+    sorun: 'Site ara sıra açılmıyordu. Art arda gönderdiğim 96 isteğin 30’u 503 döndü, sonra hata kendiliğinden kayboldu.',
+    yaptim: 'Hatayı yeniden üreten bir test yazdım ve sunucu kayıtlarını inceledim. Neden, ücretsiz planın 10 milisaniyelik işlemci sınırıydı. Çalışan kodu baştan yazmak yerine ayda 5 dolarlık plana geçtim ve aynı testi tekrarladım. Ardından açılış dosyalarını küçülttüm.',
+    sonuc: '96 istekte sıfır hata. Açılıştaki CSS yüzde 51, JavaScript yüzde 22 daha küçük. 17 sayfanın otomatik WCAG 2.1 AA taramasında sıfır ihlal.',
+    araclar: 'React 19, TypeScript, Cloudflare Workers, D1, R2, Stripe, OpenAI, beş dil' },
+  { id: 'vaka-gectim', urun: 'Geçtim', url: play('com.gectim.ehliyet'), adres: 'Google Play’de Geçtim',
+    baslik: 'Yanlış soruyu öğrenciden önce yakalayan bir hat kurdum',
+    sorun: 'Ehliyet sınavına hazırlayan bir uygulamada tek yanlış cevap güveni bitirir. Telifsiz, özgün ve doğru yüzlerce soru gerekiyordu.',
+    yaptim: 'Soruları yapay zekâ ajanlarıyla üretip cevabı bilmeyen ajanlara çözdürdüm. Çözüm tutmazsa soru geçmiyor. Sınav kurallarını koddan ayırdım; yeni bir sınav, yeni bir içerik paketi demek.',
+    sonuc: '1.209 soru ve 1.313 otomatik test. Aynı altyapıdan ikinci bir ürün çıktı: 762 sorulu özel güvenlik sınavı uygulaması Geçtim ÖGG.',
+    araclar: 'Flutter, Riverpod, SQLite, Firebase, RevenueCat, GitHub Actions' }
+];
+
+export const katki = [
+  ['Baştan sona ürün çıkarırım', 'Tasarım, kod, ödeme, mağaza onayı ve bakım. 20 Android uygulamam ve 5 web ürünüm bugün canlıda.', '#uygulamalar', 'Uygulamalara bak'],
+  ['Yapay zekâyı işe bağlarım', 'Model seçimi, maliyet sınırı, yapılandırılmış çıktı ve insan onayı. Belge okuyan, ses dinleyen ve görsel üreten ürünler yaptım.', '#web', 'Ürünlere bak'],
+  ['Çalıştığını testle gösteririm', 'Roblox oyunumda 740, Geçtim’de 1.313 otomatik test var. Bir hatayı düzeltmeden önce yeniden üretirim.', '#vaka-qualiroster', 'Örneği oku'],
+  ['Kullanıcıyı da düşünürüm', 'Portionly’yi 2.745 yorumu inceleyip baştan konumlandırdım. Türkçe tarih kanalımın uzun videoları 474 bin kez izlendi.', '#sinema', 'Kanala bak']
+];

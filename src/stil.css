@@ -93,6 +93,38 @@ em{font-style:normal}
 .kapi::after{content:"";position:absolute;inset:40px 50% 0 auto;width:2px;background:#4b2817}
 .kapi span{position:absolute;right:9px;top:58px;width:7px;height:7px;border-radius:50%;background:#ffcf56}
 
+/* İşe alımcı bölümleri */
+.cv{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--vurgu);color:#fff;font-weight:700;text-decoration:none}
+[data-tema=gece] .cv{color:#1c1210}.cv:hover{background:var(--yazi);color:var(--zemin)}
+.soz .uygun{margin:16px 0 0;font-size:17px;font-weight:600}
+.vaka{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;padding:clamp(36px,5vw,64px) 0;border-top:1px solid var(--cizgi)}
+.vaka:last-child{padding-bottom:0}.vaka:nth-of-type(even) .goster{order:-1}
+.urun{margin:0 0 8px;font-weight:700;color:var(--vurgu)}
+.vaka h3{font-size:clamp(27px,2.7vw,36px)}
+.vaka dl{margin:22px 0 18px}.vaka dt{font-weight:700;margin-top:14px}.vaka dd{margin:2px 0 0}
+.vaka .sonuc{font-weight:650}
+.araclar{color:var(--soluk);font-size:16px}.canli{font-weight:700}
+.goster{padding:clamp(16px,2.4vw,32px);border-radius:18px;background:var(--fistik)}
+#vaka-qualiroster .goster{background:var(--gunes)}#vaka-gectim .goster{background:#1d4ed8;color:#fff}
+.goster>img{border-radius:10px;width:100%}
+.olcum{margin-top:22px}.olcum h4{margin:0 0 10px}
+.cubuk{display:grid;grid-template-columns:52px minmax(0,1fr) 104px;gap:12px;align-items:center;margin:8px 0}
+.cubuk i{height:26px;border-radius:5px;background:color-mix(in srgb,var(--yazi) 10%,transparent)}
+.cubuk b{display:block;height:100%;border-radius:5px;background:var(--yazi)}
+.cubuk.eski b{background:var(--vurgu)}
+.cubuk strong{font:750 22px/1 Gabarito,sans-serif;white-space:nowrap}
+.telefonlar{display:grid;grid-template-columns:1fr 1fr;gap:14px}.telefonlar img{border-radius:12px;width:100%}
+.hat{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:20px;font-weight:650;font-size:16px}
+.hat li:not(:last-child)::after{content:"→";margin:0 9px;opacity:.75}
+.mercan{background:var(--cephe)}
+[data-tema=gece] .mercan{background:#5a2f38;--vurgu:#ffc861}
+.katki{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px clamp(20px,3vw,44px);margin:36px 0 48px}
+.katki li{display:flex;flex-direction:column;border-top:4px solid var(--yazi);padding-top:18px}
+.katki h3{font-size:23px;margin-bottom:10px}.katki p{flex:1;margin-bottom:12px}.katki a{font-weight:700;padding:6px 0}
+.cagri{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;justify-content:space-between}
+.cagri p{margin:0;font-size:20px;max-width:46ch}.cagri .dugmeler{max-width:none;font-size:17px}
+.mercan .dugme:hover{background:var(--zemin);color:var(--yazi)}
+
 /* Ben */
 .tanis{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,88px);align-items:center}
 .portre img{border-radius:50%;width:100%}
@@ -201,6 +233,9 @@ em{font-style:normal}
   .soz{padding:0 0 34px}.soz h1{max-width:7em}.soz p{max-width:44ch;margin:16px 0 20px;font-size:18px}
   .gok{left:auto;right:12px;top:14px;scale:.8}.bulut{display:none}
   .apt{max-width:560px;width:100%;margin:auto}
+  .cv{position:absolute;right:16px;top:8px;min-height:36px}.marka{line-height:34px}
+  .vaka{grid-template-columns:minmax(0,1fr)}.vaka:nth-of-type(even) .goster{order:0}
+  .katki{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tanis,.oyun,.ters,.iki{grid-template-columns:minmax(0,1fr)}.ters>:first-child{order:0}
   .portre{max-width:300px}
   .yol{grid-template-columns:minmax(0,1fr);border-top:0;border-left:4px solid var(--yazi);margin-left:8px;gap:26px}
@@ -216,6 +251,6 @@ em{font-style:normal}
   .perde strong,.seriler strong{font-size:17px}
   .daireler{grid-template-columns:minmax(0,1fr)}
   .baskilar{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .bodrum{grid-template-columns:minmax(0,1fr)}
+  .bodrum,.katki{grid-template-columns:minmax(0,1fr)}.cubuk{grid-template-columns:48px minmax(0,1fr) 96px;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}

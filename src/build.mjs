@@ -3,6 +3,8 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import * as v from './veri.mjs';
 
 const ADRES = 'https://herazur.github.io/';
+const CV = 'Furkan-Gokay-Toluc-CV.pdf';
+const POSTA = 'mailto:furkan@herazur.us?subject=' + encodeURIComponent('İş görüşmesi');
 const oku = f => readFileSync(new URL(f, import.meta.url), 'utf8');
 const k = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 const d = 'target="_blank" rel="noopener"';
@@ -20,19 +22,26 @@ const pencere = (u, i) => {
 };
 const dukkan = (h, ad, g, c) => `<a class="dukkan ${c}" href="#${h}"><b>${ad}</b><i class="golgelik"></i><span class="vitrin">${img(g, '', 200, 112, '')}</span></a>`;
 
+const cubuk = (ad, deger, yuzde, c = '') => `<div class="cubuk ${c}"><span>${ad}</span><i><b style="width:${yuzde}%"></b></i><strong>${deger}</strong></div>`;
+const gorseller = {
+  'vaka-recoproof': `${img('p-recoproof', 'RecoProof ana sayfası', 1280, 790)}<div class="olcum"><h4>Denetim başına model çağrısı</h4>${cubuk('Önce', '270', 100, 'eski')}${cubuk('Şimdi', 'en çok 120', 44)}</div>`,
+  'vaka-qualiroster': `${img('p-qualiroster', 'QualiRoster ana sayfası ve belge takip ekranı', 1280, 790)}<div class="olcum"><h4>96 istekte 503 hatası</h4>${cubuk('Önce', '30', 31, 'eski')}${cubuk('Sonra', '0', 0)}</div>`,
+  'vaka-gectim': `<div class="telefonlar">${img('p-gectim-1', 'Geçtim’de gerçek düzende deneme sınavı', 540, 960)}${img('p-gectim-2', 'Geçtim’de cevabın nedenini anlatan açıklama', 540, 960)}</div><ol class="hat"><li>Yazım</li><li>Kör çözüm ve doğruluk</li><li>Dil kontrolü</li><li>İkinci kör çözüm</li><li>Yayın</li></ol>`
+};
+
 const html = `<!doctype html>
 <html lang="tr">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Furkan Gökay Toluç</title>
-<meta name="description" content="Furkan Gökay Toluç’un yaptığı her şey: 20 Android uygulaması, web ürünleri, oyunlar, webtoonlar, YouTube belgeselleri ve veri araçları.">
+<title>Furkan Gökay Toluç, yazılım geliştirici</title>
+<meta name="description" content="Web, mobil ve yapay zekâ ürünleri geliştiren Furkan Gökay Toluç: canlıda 5 web ürünü ve 20 Android uygulaması, ölçülmüş üç vaka ve CV.">
 <link rel="canonical" href="${ADRES}">
 <meta property="og:type" content="profile">
 <meta property="og:locale" content="tr_TR">
 <meta property="og:url" content="${ADRES}">
-<meta property="og:title" content="Furkan Gökay Toluç">
-<meta property="og:description" content="Uygulama, web ürünü, oyun, webtoon ve belgesel yapıyorum. Hepsi tek apartmanda.">
+<meta property="og:title" content="Furkan Gökay Toluç, yazılım geliştirici">
+<meta property="og:description" content="Web, mobil ve yapay zekâ ürünlerini fikirden yayına taşıyorum. Vakalar, canlı ürünler ve CV.">
 <meta property="og:image" content="${ADRES}paylasim.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -42,12 +51,12 @@ const html = `<!doctype html>
 <link rel="preload" href="fonts/gabarito-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script>{let t;try{t=localStorage.getItem('tema')}catch{}document.documentElement.dataset.tema=t||(matchMedia('(prefers-color-scheme:dark)').matches?'gece':'gunduz')}</script>
 <link rel="stylesheet" href="stil.css">
-<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Furkan Gökay Toluç', url: ADRES, image: ADRES + 'img/furkan.webp', jobTitle: 'Kurucu', worksFor: { '@type': 'Organization', name: 'Herazur LLC', url: 'https://herazur.us' }, sameAs: v.baglantilar.map(b => b[1]) })}</script>
+<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@type': 'Person', name: 'Furkan Gökay Toluç', url: ADRES, image: ADRES + 'img/furkan.webp', jobTitle: 'Yazılım Geliştirici', worksFor: { '@type': 'Organization', name: 'Herazur LLC', url: 'https://herazur.us' }, sameAs: v.baglantilar.map(b => b[1]) })}</script>
 </head>
 <body>
 <a class="atla" href="#ben">İçeriğe geç</a>
 <header class="ust"><a class="marka" href="#giris">Furkan Gökay Toluç</a>
-<nav aria-label="Bölümler"><a href="#ben">Ben</a><a href="#uygulamalar">Uygulamalar</a><a href="#web">Web</a><a href="#sinema">YouTube</a><a href="#oyunlar">Oyunlar</a><a href="#kitapci">Webtoon</a><a href="#anlatimlar">3B</a><a href="#atolye">Atölye</a><a href="#iletisim">İletişim</a></nav></header>
+<nav aria-label="Bölümler"><a href="#vakalar">Vakalar</a><a href="#katki">Ne katarım</a><a href="#ben">Ben</a><a href="#web">Ürünler</a><a href="#uygulamalar">Uygulamalar</a><a href="#oyunlar">Oyunlar</a><a href="#sinema">YouTube</a><a href="#iletisim">İletişim</a></nav><a class="cv" href="${CV}" ${d}>CV</a></header>
 
 <main>
 <section class="giris" id="giris">
@@ -60,8 +69,9 @@ const html = `<!doctype html>
   <div class="giris-ic">
     <div class="soz">
       <h1>Furkan Gökay Toluç</h1>
-      <p>Uygulama, web ürünü, oyun, webtoon ve belgesel yapıyorum. Yayında olanları bir apartmana yerleştirdim: her pencerede bir iş, zemin katta dükkânlar var.</p>
-      <p class="dugmeler"><a class="dugme" href="#uygulamalar">Daireleri gez</a><a class="dugme ikinci" href="mailto:furkan@herazur.us">Bana yaz</a></p>
+      <p>Yazılım geliştiriciyim. Web, mobil ve yapay zekâ ürünlerini fikirden ödeme almaya kadar tek başıma çıkarıyorum. Bu apartmandaki her pencere, bugün kullanabileceğin bir ürün.</p>
+      <p class="dugmeler"><a class="dugme" href="#vakalar">Neyi nasıl çözdüm?</a><a class="dugme ikinci" href="${CV}" ${d}>CV’yi aç (PDF)</a></p>
+      <p class="uygun">Uzaktan ya da Kocaeli’de hibrit çalışırım.</p>
     </div>
     <div class="apt">
       <svg class="cati" viewBox="0 0 560 84" aria-hidden="true">
@@ -86,6 +96,17 @@ const html = `<!doctype html>
   <div class="yol-kenari" aria-hidden="true"></div>
 </section>
 
+<section class="bant" id="vakalar"><div class="ic">
+  <div class="baslik"><h2>Üç sorun, üç ölçülmüş çözüm</h2><p>Sayıların hepsi projelerin kendi test ve ölçüm kayıtlarından.</p></div>
+  ${v.vakalar.map(x => `<article class="vaka" id="${x.id}"><div class="anlat"><p class="urun">${k(x.urun)}</p><h3>${k(x.baslik)}</h3><dl><dt>Sorun</dt><dd>${k(x.sorun)}</dd><dt>Yaptığım</dt><dd>${k(x.yaptim)}</dd><dt>Sonuç</dt><dd class="sonuc">${k(x.sonuc)}</dd></dl><p class="araclar">${k(x.araclar)}</p><p><a class="canli" href="${x.url}" ${d}>${k(x.adres)}</a></p></div><div class="goster">${gorseller[x.id]}</div></article>`).join('')}
+</div></section>
+
+<section class="bant mercan" id="katki"><div class="ic">
+  <h2>Ekibinize ne katarım?</h2>
+  <ul class="katki">${v.katki.map(([a, m, h, l]) => `<li><h3>${a}</h3><p>${m}</p><a href="${h}">${l}</a></li>`).join('')}</ul>
+  <div class="cagri"><p><b>Aradığım iş:</b> full stack, web, mobil ya da yapay zekâ otomasyonu. Uzaktan veya Kocaeli’de hibrit.</p><p class="dugmeler"><a class="dugme" href="${POSTA}">Görüşme ayarla</a><a class="dugme ikinci" href="${CV}" ${d}>CV’yi aç (PDF)</a></p></div>
+</div></section>
+
 <section class="bant ben" id="ben"><div class="ic">
   <div class="tanis">
     <div class="portre">${img('furkan', 'Furkan’ın gece şehir manzarası önünde çizilmiş portresi', 720, 720)}</div>
@@ -93,16 +114,11 @@ const html = `<!doctype html>
       <h2>Merhaba, ben Furkan</h2>
       <p>Afyon Kocatepe Üniversitesi’nde bilgisayar teknolojisi okudum. GitHub’ımda duran en eski proje, 2021’de Python’la yazdığım bir kaplumbağa yarışı. Bugün kendi ürünlerimi Herazur LLC adıyla çıkarıyorum.</p>
       <p>Araştırma, tasarım, kod, ödeme altyapısı, mağaza sayfası ve yayın: bir ürünün bütün adımlarını kendim yürütüyorum. Kodda, 3B’de ve videoda yapay zekâ ajanlarıyla çalışıyorum; yönü ben veriyor, çıkan işi ben denetliyorum.</p>
-      <p>Başlamadan önce veriye bakarım. Portionly’yi 2.745 kullanıcı yorumunu inceledikten sonra baştan konumlandırdım. Pazarı anlamak için 15.900 Meta reklamı topladım.</p>
+      <p>Başlamadan önce veriye bakarım. Pazarı anlamak için kendi yazdığım araçlarla 15.900 Meta reklamı topladım.</p>
       <p class="aletler"><b>Kullandıklarım</b> Flutter, TypeScript, Next.js, Python, Luau, Kotlin, Cloudflare Workers, Firebase, Stripe, Unity, Blender</p>
     </div>
   </div>
   <ol class="yol">${v.yol.map(([y, a, m]) => `<li><b>${y}</b><h3>${a}</h3><p>${m}</p></li>`).join('')}</ol>
-</div></section>
-
-<section class="bant fistik" id="uygulamalar"><div class="ic">
-  <div class="baslik"><h2>Google Play’de 20 uygulama</h2><p>Çoğu Flutter ile yazıldı. Mağazada görünen indirme basamaklarının toplamı 2.600’ün üzerinde.</p></div>
-  <ul class="daireler">${v.uygulamalar.map(u => `<li id="${u.id}"><a href="${u.url}" ${d}>${img('i-' + (u.simge ?? u.id), '', 64, 64)}<span><strong>${k(u.ad)}</strong>${u.indirme ? `<em>${u.indirme} indirme</em>` : ''}<span class="acik">${k(u.metin)}</span></span></a></li>`).join('')}</ul>
 </div></section>
 
 <section class="bant" id="web"><div class="ic">
@@ -110,11 +126,9 @@ const html = `<!doctype html>
   <ul class="urunler">${v.web.map(u => `<li id="${u.id}">${img('i-' + u.id, '', 72, 72)}<div><h3>${k(u.ad)}</h3><p class="tur">${u.tur}</p></div><p>${k(u.metin)}</p><p class="git"><a href="${u.url}" ${d}>${u.adres}</a>${u.ek ? `<a href="${u.ek.url}" ${d}>${u.ek.ad}</a>` : ''}</p></li>`).join('')}</ul>
 </div></section>
 
-<section class="bant salon" id="sinema"><div class="ic">
-  <div class="gise"><p class="rakam">474 bin</p><div><h2>izlenme, 32 uzun tarih videosunda</h2><p>The Long Story Türkçe’nin toplamı. Altı kanalda 73 uzun video ve 160 Shorts yayımladım.</p><a class="dugme" href="https://www.youtube.com/@TheLongStoryTR" ${d}>Kanala git</a></div></div>
-  <ul class="perde">${v.videolar.map(x => `<li><a href="https://www.youtube.com/watch?v=${x.id}" ${d}>${img(videoGorseli(x.id), '', 720, 405)}<strong>${k(x.ad)}</strong><span>${x.izlenme} izlenme</span></a></li>`).join('')}</ul>
-  <h3 class="ara">Diğer kanallar</h3>
-  <ul class="kanallar">${v.kanallar.map(c => `<li><a href="${c.url}" ${d}>${img(c.gorsel, '', 640, 360)}<strong>${c.ad}</strong><span>${c.metin}</span><em>${c.sayi}</em></a></li>`).join('')}</ul>
+<section class="bant fistik" id="uygulamalar"><div class="ic">
+  <div class="baslik"><h2>Google Play’de 20 uygulama</h2><p>Çoğu Flutter ile yazıldı. Mağazada görünen indirme basamaklarının toplamı 2.600’ün üzerinde.</p></div>
+  <ul class="daireler">${v.uygulamalar.map(u => `<li id="${u.id}"><a href="${u.url}" ${d}>${img('i-' + (u.simge ?? u.id), '', 64, 64)}<span><strong>${k(u.ad)}</strong>${u.indirme ? `<em>${u.indirme} indirme</em>` : ''}<span class="acik">${k(u.metin)}</span></span></a></li>`).join('')}</ul>
 </div></section>
 
 <section class="bant gunes" id="oyunlar"><div class="ic">
@@ -126,14 +140,21 @@ const html = `<!doctype html>
   <p class="not"><a href="https://www.roblox.com/games/80300231584336" ${d}>LAST TILE</a> da Roblox’ta: kısa turlu, çok oyunculu bir parti oyunu.</p>
 </div></section>
 
-<section class="bant raf" id="kitapci"><div class="ic">
-  <div class="baslik"><h2>On webtoon serisi</h2><p>Hepsi Türkçe, hepsi <a href="https://vertales.com" ${d}>Vertales</a>’te bölüm bölüm yayımlanıyor.</p></div>
-  <ul class="seriler">${v.webtoonlar.map(w => `<li><a href="${w.url}" ${d}>${img('w-' + w.s, '', 480, 640)}<em>${w.tur}</em><strong>${k(w.ad)}</strong><span>${k(w.metin)}</span></a></li>`).join('')}</ul>
+<section class="bant salon" id="sinema"><div class="ic">
+  <div class="gise"><p class="rakam">474 bin</p><div><h2>izlenme, 32 uzun tarih videosunda</h2><p>The Long Story Türkçe’nin toplamı. Altı kanalda 73 uzun video ve 160 Shorts yayımladım.</p><a class="dugme" href="https://www.youtube.com/@TheLongStoryTR" ${d}>Kanala git</a></div></div>
+  <ul class="perde">${v.videolar.map(x => `<li><a href="https://www.youtube.com/watch?v=${x.id}" ${d}>${img(videoGorseli(x.id), '', 720, 405)}<strong>${k(x.ad)}</strong><span>${x.izlenme} izlenme</span></a></li>`).join('')}</ul>
+  <h3 class="ara">Diğer kanallar</h3>
+  <ul class="kanallar">${v.kanallar.map(c => `<li><a href="${c.url}" ${d}>${img(c.gorsel, '', 640, 360)}<strong>${c.ad}</strong><span>${c.metin}</span><em>${c.sayi}</em></a></li>`).join('')}</ul>
 </div></section>
 
 <section class="bant sahne" id="anlatimlar"><div class="ic">
   <div class="baslik"><h2>3B anlatım videoları</h2><p>Üç seriden birer örnek. Türkçe ve sesli.</p></div>
   <ul class="oynat">${v.anlatimlar.map(a => `<li><video controls playsinline preload="none" width="720" height="1280" poster="img/k-${a.id}.webp" aria-label="${k(a.ad)}"><source src="video/${a.id}.mp4" type="video/mp4"></video><em>${a.seri}</em><h3>${k(a.ad)}</h3><p>${k(a.metin)}</p></li>`).join('')}</ul>
+</div></section>
+
+<section class="bant raf" id="kitapci"><div class="ic">
+  <div class="baslik"><h2>On webtoon serisi</h2><p>Hepsi Türkçe, hepsi <a href="https://vertales.com" ${d}>Vertales</a>’te bölüm bölüm yayımlanıyor.</p></div>
+  <ul class="seriler">${v.webtoonlar.map(w => `<li><a href="${w.url}" ${d}>${img('w-' + w.s, '', 480, 640)}<em>${w.tur}</em><strong>${k(w.ad)}</strong><span>${k(w.metin)}</span></a></li>`).join('')}</ul>
 </div></section>
 
 <section class="bant tezgah" id="atolye"><div class="ic">
@@ -157,10 +178,11 @@ const html = `<!doctype html>
 </main>
 
 <footer class="bant son" id="iletisim"><div class="ic">
-  <h2>Bir fikrin, işin ya da sorun mu var?</h2>
-  <p class="posta"><a href="mailto:furkan@herazur.us">furkan@herazur.us</a></p>
+  <h2>Ekibinizde bana göre bir iş mi var?</h2>
+  <p>Vakaların ayrıntılarını görüşmede konuşabiliriz.</p>
+  <p class="posta"><a href="${POSTA}">furkan@herazur.us</a></p>
   <p class="liste">${v.baglantilar.map(([a, u]) => `<a href="${u}" ${d}>${a}</a>`).join('')}</p>
-  <p class="kucuk">Sayılar 22 Aralık 2026’da mağaza ve kanal sayfalarından alındı. İzlenmeler YouTube’un yuvarladığı değerlerin toplamı.</p>
+  <p class="kucuk">Mağaza, kanal ve ürün sayıları 22 Aralık 2026’da alındı. İzlenmeler YouTube’un yuvarladığı değerlerin toplamı.</p>
 </div></footer>
 <script src="site.js" defer></script>
 </body>
