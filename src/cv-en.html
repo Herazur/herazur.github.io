@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Furkan Gökay Toluç">
+<title>Furkan Gökay Toluç | CV (English)</title>
+<style>
+  @page { size: A4; margin: 11mm 15mm; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    color: #242e3c;
+    background: #fff;
+    font: 10pt/1.36 'Segoe UI', Arial, sans-serif;
+    font-variant-ligatures: none;
+  }
+  h1, h2, h3, h4, p, ul { margin: 0; }
+  header { border-bottom: 1.4pt solid #173957; padding-bottom: 3.5mm; }
+  h1 { color: #12253a; font: 700 25pt/1.1 'Segoe UI', Arial, sans-serif; }
+  .headline { margin-top: 1.4mm; color: #173957; font-size: 11pt; font-weight: 600; }
+  address { margin-top: 2.4mm; color: #414f60; font-size: 9pt; font-style: normal; }
+  address a { white-space: nowrap; }
+  a { color: #173957; text-underline-offset: 2px; text-decoration-thickness: 0.5pt; }
+  section { margin-top: 3mm; }
+  h2 {
+    margin-bottom: 1.7mm;
+    padding-bottom: 0.9mm;
+    border-bottom: 0.6pt solid #c5ced7;
+    color: #173957;
+    font-size: 10.7pt;
+    font-weight: 700;
+  }
+  h3 { color: #12253a; font-size: 10.6pt; }
+  h3 time { color: #414f60; font-size: 9.1pt; font-weight: 500; }
+  h4 { color: #12253a; font-size: inherit; font-weight: 600; }
+  .project { margin: 1.9mm 0 0 2.6mm; }
+  .team { margin-top: 2.8mm; }
+  ul { list-style: none; padding: 0; }
+  li + li, .education p + p { margin-top: 0.65mm; }
+  h2, h3, h4 { break-after: avoid; }
+  .project, .team, li { break-inside: avoid; }
+  @media screen {
+    body { padding: 20px 12px; background: #edf0f3; }
+    main {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: clamp(18px, 4vw, 14mm) clamp(18px, 4vw, 16mm);
+      background: #fff;
+      box-shadow: 0 4px 24px #12253a14;
+    }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Furkan Gökay Toluç</h1>
+    <p class="headline">Software Developer | Web, Mobile and AI Products</p>
+    <address>
+      <p>Kocaeli, Türkiye · Remote or hybrid · <a href="mailto:furkan@herazur.us">furkan@herazur.us</a> · <a href="https://herazur.github.io/en/">herazur.github.io/en</a></p>
+      <p><a href="https://herazur.us/">herazur.us</a> · <a href="https://www.linkedin.com/in/furkan-gokay">linkedin.com/in/furkan-gokay</a> · <a href="https://github.com/Herazur">github.com/Herazur</a></p>
+    </address>
+  </header>
+
+  <section aria-labelledby="profile">
+    <h2 id="profile">Profile</h2>
+    <p>I build web and mobile products that automate business processes. I handle development, cloud infrastructure and payment integrations from requirements to release and maintenance. I base product decisions on user reviews, search data and competitor analysis.</p>
+  </section>
+
+  <section aria-labelledby="experience">
+    <h2 id="experience">Experience</h2>
+    <article aria-labelledby="herazur">
+      <h3 id="herazur">Herazur LLC | Founder and Software Developer <time datetime="2024">· 2024 - Present</time></h3>
+      <p>Built and launched five web products, 20 Android apps and two Roblox games.</p>
+
+      <div class="project">
+        <h4><a href="https://qualiroster.com/">QualiRoster</a> | License and certification tracking</h4>
+        <p>Built role-based access, renewal reminders and AI document reading. An admin approves extracted data before it is saved. Traced intermittent 503 errors to a CPU-time limit using server logs; after a plan change, the same 96-request test went from 30 errors to zero.</p>
+      </div>
+
+      <div class="project">
+        <h4><a href="https://recoproof.com/">RecoProof</a> | Brand visibility in AI answers</h4>
+        <p>Built a reporting platform that shows how AI assistants recommend B2B software brands and which sources they use. An adaptive second pass cut model calls per audit from 270 to 105–120, with a $5 cost target. Interrupted audits resume where they stopped.</p>
+      </div>
+
+      <div class="project">
+        <h4><a href="https://play.google.com/store/apps/developer?id=herazur">Google Play</a> | Mobile app portfolio</h4>
+        <p>Published 20 apps and managed store pages, releases and in-app purchases. For the driving exam app Geçtim, built a content pipeline that put 1,209 original questions through two blind solves. Repositioned Portionly after studying 2,745 user reviews.</p>
+      </div>
+
+      <div class="project">
+        <h4>Data collection and process automation</h4>
+        <p>Published 33 tools on <a href="https://apify.com/herazur">Apify</a> that monitor ads, prices and user reviews. Automated email, calendar and Telegram workflows with n8n, and daily reports with GitHub Actions.</p>
+      </div>
+
+      <div class="project">
+        <h4>Digital marketing and content production</h4>
+        <p>Produced more than 230 videos for YouTube channels in Turkish and English. Long videos on the Turkish history channel have about 474,000 views. Analyzed 15,900 Meta ads for product research. Worked on SEO, ASO and multilingual content for websites and store pages.</p>
+      </div>
+    </article>
+
+    <article class="team" aria-labelledby="kader">
+      <h3 id="kader">Kader Comics | Flutter Developer (team project)</h3>
+      <p>Contributed to chat and follow features, moderation fixes and iOS test releases for an app with 500+ installs.</p>
+    </article>
+  </section>
+
+  <section aria-labelledby="skills">
+    <h2 id="skills">Skills</h2>
+    <ul>
+      <li><strong>Web and mobile</strong> · TypeScript, React, Next.js, Node.js, Python, Flutter/Dart, REST APIs, Stripe</li>
+      <li><strong>Data and automation</strong> · PostgreSQL, SQLite, Firebase, n8n, Apify, OpenAI API, Gemini</li>
+      <li><strong>Cloud and release</strong> · Cloudflare Workers, AWS, Linux, Docker, Nginx, GitHub Actions, automated testing</li>
+      <li><strong>Digital marketing</strong> · SEO, ASO, Google Search Console, GA4, ad analysis, video production</li>
+    </ul>
+  </section>
+
+  <section class="education" aria-labelledby="education">
+    <h2 id="education">Education and Languages</h2>
+    <p><strong>Computer Technology</strong> · Afyon Kocatepe University</p>
+    <p><strong>Turkish</strong> · Native</p>
+  </section>
+</main>
+</body>
+</html>

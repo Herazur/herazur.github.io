@@ -100,6 +100,7 @@ em{font-style:normal}
 .kapi span{position:absolute;right:9px;top:58px;width:7px;height:7px;border-radius:50%;background:#ffcf56}
 
 /* İşe alımcı bölümleri */
+.sag{flex:none;display:flex;gap:8px;align-items:center}.dil{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-weight:650}
 .cv{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:10px;background:var(--vurgu);color:#fff;font-weight:700;text-decoration:none}
 [data-tema=gece] .cv{color:#1c1210}.cv:hover{background:var(--yazi);color:var(--zemin)}
 .soz .uygun{margin:16px 0 0;font-size:17px;font-weight:600}
@@ -172,7 +173,7 @@ em{font-style:normal}
 .perde a:hover strong,.kanallar a:hover strong,.seriler a:hover strong{text-decoration:underline}
 .perde strong{display:block;font:650 20px/1.25 Gabarito,sans-serif}.perde span{color:#ffc94d;font-weight:600}
 .ara{margin:60px 0 22px}
-.kanallar{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:28px 20px}
+.kanallar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 20px}
 .kanallar strong{display:block;font:700 19px/1.2 Gabarito,sans-serif}.kanallar span{display:block;font-size:16px;line-height:1.4;margin:4px 0}.kanallar em{font-size:15px;color:#ffc94d}
 
 /* Oyunlar */
@@ -227,7 +228,6 @@ em{font-style:normal}
 @media(max-width:1080px){
   .giris-ic{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:3vw}
   .daireler{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .kanallar{grid-template-columns:repeat(3,minmax(0,1fr))}
   .seriler{grid-template-columns:repeat(4,minmax(0,1fr))}
   .baskilar{grid-template-columns:repeat(5,minmax(0,1fr))}
 }
@@ -239,7 +239,7 @@ em{font-style:normal}
   .soz{padding:0 0 34px}.soz h1{max-width:7em}.soz p{max-width:44ch;margin:16px 0 20px;font-size:18px}
   .gok{left:auto;right:12px;top:14px;scale:.8}.bulut{display:none}
   .apt{max-width:560px;width:100%;margin:auto}
-  .cv{position:absolute;right:16px;top:8px;min-height:36px}.marka{line-height:34px}
+  .sag{position:absolute;right:16px;top:8px}.sag a{min-height:36px}.marka{line-height:34px}
   .vaka{grid-template-columns:minmax(0,1fr)}.vaka:nth-of-type(even) .goster{order:0}
   .katki{grid-template-columns:repeat(2,minmax(0,1fr))}
   .tanis,.oyun,.ters,.iki{grid-template-columns:minmax(0,1fr)}.ters>:first-child{order:0}

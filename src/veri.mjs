@@ -1,5 +1,6 @@
 // Sitedeki bütün içerik burada. Değiştirdikten sonra: node src/build.mjs
-// Sayılar 22 Aralık 2026'da Google Play, YouTube, Apify, Gumroad ve Roblox sayfalarından alındı.
+// Sayılar 22 Aralık 2026'da Google Play, Apify, Gumroad ve Roblox, 24 Aralık 2026'da YouTube sayfalarından alındı.
+// İngilizcesi veri-en.mjs'te.
 
 const play = id => `https://play.google.com/store/apps/details?id=${id}`;
 
@@ -46,9 +47,12 @@ export const videolar = [
 export const kanallar = [
   { ad: 'The Long Story', url: 'https://www.youtube.com/@TheLongStoryHistory', gorsel: 'c-longstory', sayi: '10 video, 33 Shorts', metin: 'Tarih belgesellerinin İngilizce kanalı.' },
   { ad: 'The Build Ledger', url: 'https://www.youtube.com/@TheBuildLedgerTV', gorsel: 'c-build', sayi: '5 video, 20 Shorts', metin: 'Sanayi ve mühendislik hikâyeleri, arşiv görüntüleriyle.' },
-  { ad: 'The Mileage Ledger', url: 'https://www.youtube.com/@TheMileageLedger', gorsel: 'c-mileage', sayi: '10 video, 14 Shorts', metin: 'Hangi araba bozuluyor? ABD’deki şikâyet kayıtlarıyla.' },
   { ad: 'Disaster Odds', url: 'https://www.youtube.com/@DisasterOdds', gorsel: 'c-odds', sayi: '10 video, 16 Shorts', metin: 'FEMA ve NOAA verisiyle afet nereyi, ne sıklıkta vuruyor.' },
-  { ad: 'Yapay Ajanda', url: 'https://www.youtube.com/@YapayAjanda', gorsel: 'c-ajanda', sayi: '6 video, 19 Shorts', metin: 'Yapay zekâ gündemi, Türkçe.' }
+  { ad: 'Yapay Ajanda', url: 'https://www.youtube.com/@YapayAjanda', gorsel: 'c-ajanda', sayi: '6 video, 19 Shorts', metin: 'Yapay zekâ gündemi, Türkçe.' },
+  { ad: 'Motor Röntgen', url: 'https://www.youtube.com/@motorrontgen', gorsel: 'c-rontgen', sayi: 'Yeni kanal', metin: 'Arabanın içinde olup bitenler, 3B anlatımla.' },
+  { ad: 'Motor Vision', url: 'https://www.youtube.com/@motorvision_3d', gorsel: 'c-vision', sayi: 'Yeni kanal', metin: 'Aynı serinin İngilizcesi.' },
+  { ad: 'Eksik Parça', url: 'https://www.youtube.com/@eksikparca3d', gorsel: 'c-eksik', sayi: 'Yeni kanal', metin: 'Küçük dertlere 3B baskı fikirleri.' },
+  { ad: 'Missing Part', url: 'https://www.youtube.com/@missingpart3d', gorsel: 'c-missing', sayi: 'Yeni kanal', metin: 'Aynı serinin İngilizcesi.' }
 ];
 
 const seri = s => `https://vertales.com/seri/${s}`;

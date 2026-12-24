@@ -5,7 +5,7 @@
   const uygula = () => {
     const gece = kok.dataset.tema === 'gece';
     dugme.setAttribute('aria-pressed', gece);
-    dugme.title = gece ? 'Gündüz yap' : 'Gece yap';
+    dugme.title = gece ? dugme.dataset.gunduz : dugme.dataset.gece;
     renk.content = gece ? '#1a2350' : '#9bd8ea';
   };
   dugme.addEventListener('click', () => {
@@ -14,6 +14,9 @@
     uygula();
   });
   uygula();
+
+  // Dil değişince aynı bölümde kal.
+  document.getElementById('dil').addEventListener('click', e => { e.currentTarget.hash = location.hash; });
 
   // Bir video başlayınca diğerleri dursun.
   const videolar = document.querySelectorAll('video');
